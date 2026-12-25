@@ -1,2 +1,2 @@
 https://www.electronforge.io/  这是网址，可以根据vite来安装
-npx create-electron-app@latest my-new-app --template=vite
+npm create @quick-start/electron@1.0.16 electron-test
