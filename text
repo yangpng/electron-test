@@ -1,0 +1,2 @@
+https://www.electronforge.io/  这是网址，可以根据vite来安装
+npx create-electron-app@latest my-new-app --template=vite
