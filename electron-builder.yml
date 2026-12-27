@@ -11,7 +11,11 @@ files:
 asarUnpack:
   - resources/**
 win:
+  icon: build/icon.ico
   executableName: electron-test
+  publish:
+    provider: generic
+    url: https://example.com/auto-updates/win
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
@@ -20,6 +24,7 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 mac:
+  icon: build/icon.icns
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
     - NSCameraUsageDescription: Application requests access to the device's camera.
@@ -27,6 +32,9 @@ mac:
     - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
     - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
   notarize: false
+  publish:
+    provider: generic
+    url: https://example.com/auto-updates/mac
 dmg:
   artifactName: ${name}-${version}.${ext}
 linux:
@@ -36,9 +44,11 @@ linux:
     - deb
   maintainer: electronjs.org
   category: Utility
+  publish:
+    provider: generic
+    url: https://example.com/auto-updates/linux
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
-publish:
-  provider: generic
-  url: https://example.com/auto-updates
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

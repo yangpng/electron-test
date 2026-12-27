@@ -1,2 +1,4 @@
 https://www.electronforge.io/  这是网址，可以根据vite来安装
 npm create @quick-start/electron@1.0.16 electron-test
+
+electron-builder在这个设置，3个不同平台自动更新的地址
