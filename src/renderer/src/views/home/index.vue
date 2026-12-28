@@ -3,6 +3,7 @@
         <span>我是首页</span>
         <span>我是首页558</span>
         <span>s首页添加驱动</span>
+        <span>测试自动更新功能</span>
         <div class="d-flex">
             <el-input v-model="input" style="width: 240px" placeholder="Please input" />
             <el-button type="primary" @click="hanldClick">修改标题</el-button>

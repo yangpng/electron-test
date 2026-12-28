@@ -2,3 +2,16 @@ https://www.electronforge.io/  这是网址，可以根据vite来安装
 npm create @quick-start/electron@1.0.16 electron-test
 
 electron-builder在这个设置，3个不同平台自动更新的地址
+
+使用electron-builder来打包
+使用electron-updater来更新
+
+2中方法
+(1): 给指定的服务器更新
+(2): 给github更新
+
+github更新，首先需要再github创建class token的令牌，勾选repo权限。
+（1）在package.json修改版本
+在项目根目录执行powerShell根cmd一样。
+执行  $env:GH_TOKEN="ghp_你刚复制的token"
+npm run build:win  
