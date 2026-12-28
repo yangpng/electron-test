@@ -2,6 +2,7 @@
     <div class="d-flex flex-row w-100" style="height: 100%">
         <!-- 左侧：数组遍历 -->
         <div class="w-30 flex-sh0 d-flex flex-column bg-light border-right p-2">
+            <el-button type="primary" @click="hanldClick">返回</el-button>
             <div class="flex-1 overflow-a">
                 <div
                     v-for="item in menuList"
@@ -76,7 +77,9 @@ import highlightjs from 'markdown-it-highlightjs'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/github-dark.min.css'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const imageUrls = ref('')
 const articleRef = ref('')
 const menuList = ref([
@@ -108,6 +111,11 @@ const selectOptions = [
     { label: '千问', value: 'sms' },
     { label: '二维码', value: 'qrcode' }
 ]
+
+const hanldClick = () => {
+    router.go(-1)
+}
+
 const hljsPlugin = (md) =>
   highlightjs(md, {
     hljs,
