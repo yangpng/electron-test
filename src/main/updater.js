@@ -7,23 +7,22 @@ const { autoUpdater } = electronUpdater
 
 const STATUS_CHANNEL = 'update:status'
 
-// 读取打包时写入的 app-update.yml，判断是否配置了真实的更新服务器
-function resolveUpdateUrl() {
-  const candidates = [join(process.resourcesPath || '', 'app-update.yml')]
-  for (const file of candidates) {
-    try {
-      const text = readFileSync(file, 'utf8')
-      const matched = text.match(/^url:\s*(.+)$/m)
-      if (matched) return matched[1].trim()
-    } catch {
-      // 开发环境没有该文件，忽略
-    }
+// 读取打包时写入的 app-update.yml，判断是否已配置真实的更新服务器
+function isUpdateConfigured() {
+  const file = join(process.resourcesPath || '', 'app-update.yml')
+  try {
+    const text = readFileSync(file, 'utf8')
+    // 占位 generic（example.com）视为未配置；github provider 不需要 url
+    if (/provider:\s*github/i.test(text)) return true
+    const matched = text.match(/^url:\s*(.+)$/m)
+    if (matched && !/example\.com/i.test(matched[1])) return true
+  } catch {
+    // 开发环境没有该文件，忽略
   }
-  return ''
+  return false
 }
 
-const UPDATE_URL = resolveUpdateUrl()
-const UPDATE_CONFIGURED = Boolean(UPDATE_URL) && !/example\.com/i.test(UPDATE_URL)
+const UPDATE_CONFIGURED = isUpdateConfigured()
 
 // 错误信息只保留首行，避免把整段堆栈渲染到界面
 function toShortMessage(error) {

@@ -14,8 +14,9 @@ win:
   icon: build/icon.ico
   executableName: electron-test
   publish:
-    provider: generic
-    url: https://example.com/auto-updates/win
+    provider: github
+    owner: yangpng
+    repo: electron-test
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
@@ -33,8 +34,9 @@ mac:
     - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
   notarize: false
   publish:
-    provider: generic
-    url: https://example.com/auto-updates/mac
+    provider: github
+    owner: yangpng
+    repo: electron-test
 dmg:
   artifactName: ${name}-${version}.${ext}
 linux:
@@ -45,8 +47,9 @@ linux:
   maintainer: electronjs.org
   category: Utility
   publish:
-    provider: generic
-    url: https://example.com/auto-updates/linux
+    provider: github
+    owner: yangpng
+    repo: electron-test
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false

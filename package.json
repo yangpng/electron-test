@@ -12,9 +12,9 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "postinstall": "electron-builder install-app-deps",
-    "build:win": "npm run build && electron-builder --win --config -c.directories.output=dist/win",
-    "build:mac": "npm run build && electron-builder --mac --config -c.directories.output=dist/mac",
-    "build:linux": "npm run build && electron-builder --linux --config -c.directories.output=dist/linux"
+    "build:win": "npm run build && electron-builder --win --config -c.directories.output=dist/win --publish always",
+    "build:mac": "npm run build && electron-builder --mac --config -c.directories.output=dist/mac --publish always",
+    "build:linux": "npm run build && electron-builder --linux --config -c.directories.output=dist/linux --publish always"
   },
   "dependencies": {
     "@baiducloud/qianfan": "^0.2.4",
