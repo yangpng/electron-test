@@ -1,6 +1,7 @@
 <template>
     <div class="d-flex flex-column">
         <span>我是首页</span>
+        <span>我是首页558</span>
         <div class="d-flex">
             <el-input v-model="input" style="width: 240px" placeholder="Please input" />
             <el-button type="primary" @click="hanldClick">修改标题</el-button>
